@@ -17,30 +17,33 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='18' fill='%23172a2a'/%3E%3Ctext x='48' y='59' text-anchor='middle' font-size='32' font-family='Arial' font-weight='700' fill='%23ffffff'%3EP2O%3C/text%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
 </head>
 
 <body>
   <header class="site-header">
-    <a class="site-brand" href="#top" aria-label="PrefO2O home">
-      <span class="brand-mark">P2O</span>
-      <span>PrefO2O</span>
-    </a>
-    <nav class="site-nav" aria-label="Page navigation">
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#real-world">Robot</a>
-      <a href="#bibtex">BibTeX</a>
-    </nav>
+    <div class="container header-inner">
+      <a class="site-brand" href="#top" aria-label="PrefO2O home">
+        <span class="brand-mark">P2O</span>
+        <span>PrefO2O</span>
+      </a>
+      <nav class="site-nav" aria-label="Page navigation">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#real-world">Robot</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero-section">
       <div class="container">
-        <div class="hero-kicker">Offline-to-online latent preference transfer</div>
-        <h1>PrefO2O: Zero-Shot Preference-Based Reinforcement Learning via Offline-to-Online Latent Preference Transfer</h1>
+        <h1>
+          <span class="project-name">PrefO2O:</span> Zero-Shot <span class="term">Preference-Based</span> Reinforcement Learning
+          <span class="hero-subtitle">via <span class="term">Offline-to-Online</span> <span class="term">Latent Preference Transfer</span></span>
+        </h1>
         <p class="hero-lede">
           PrefO2O learns a task-invariant latent preference space from a small set of offline source-task preferences,
           then transfers reward priors and confidence-weighted pseudo-preferences to unseen target tasks without
@@ -68,8 +71,10 @@
           </a>
         </div>
 
-        <figure class="hero-visual">
-          <img src="./assets/concept.png" alt="Conceptual overview of PrefO2O latent preference transfer">
+        <figure class="paper-figure hero-visual">
+          <a href="./assets/concept.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+            <img src="./assets/concept.png" width="5744" height="2116" alt="Conceptual overview of PrefO2O latent preference transfer">
+          </a>
           <figcaption>
             Source-task preferences are distilled into a shared preference manifold, then queried online to guide
             unseen target tasks through transferable priors and pseudo-preference supervision.
@@ -156,8 +161,10 @@
           </article>
         </div>
 
-        <figure class="paper-figure large">
-          <img src="./assets/O2O_Frame.png" alt="Detailed PrefO2O offline and online framework">
+        <figure class="paper-figure">
+          <a href="./assets/O2O_Frame.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+            <img src="./assets/O2O_Frame.png" width="6312" height="3188" loading="lazy" alt="Detailed PrefO2O offline and online framework">
+          </a>
           <figcaption>
             Offline, PrefO2O jointly trains the encoder, preference VAE, and meta reward model. Online, the frozen
             preference manifold provides stable OT correspondences for label propagation and confidence-weighted reward
@@ -168,8 +175,8 @@
     </section>
 
     <section class="section-block analysis-section">
-      <div class="container">
-        <div class="section-heading compact">
+      <div class="container analysis-grid">
+        <div class="section-heading">
           <p class="section-eyebrow">Representation analysis</p>
           <h2>The latent space mixes domains while preserving preference labels.</h2>
           <p>
@@ -178,22 +185,24 @@
           </p>
         </div>
 
-        <div class="analysis-grid">
-          <figure class="paper-figure">
-            <img src="./assets/cross_tsne.png" alt="t-SNE visualization of raw and latent preference spaces">
-            <figcaption>
-              t-SNE views show stronger cross-task mixing and clearer preference-label separation in the learned latent
-              space than in the raw trajectory-pair space.
-            </figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <img src="./assets/semantic_attribute_01.png" alt="Semantic attributes aligned with the learned preference axis">
-            <figcaption>
-              Projection along the learned preference axis correlates with behavioral attributes such as approach
-              progress, path directness, and motion smoothness, including under cross-embodiment transfer.
-            </figcaption>
-          </figure>
-        </div>
+        <figure class="paper-figure tsne-figure">
+          <a href="./assets/cross_tsne.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+            <img src="./assets/cross_tsne.png" width="5324" height="4034" loading="lazy" alt="t-SNE visualization of raw and latent preference spaces">
+          </a>
+          <figcaption>
+            t-SNE views show stronger cross-task mixing and clearer preference-label separation in the learned latent
+            space than in the raw trajectory-pair space.
+          </figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <a href="./assets/semantic_attribute.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+            <img src="./assets/semantic_attribute.png" width="5614" height="2090" loading="lazy" alt="Semantic attributes aligned with the learned preference axis">
+          </a>
+          <figcaption>
+            Projection along the learned preference axis correlates with behavioral attributes such as approach
+            progress, path directness, and motion smoothness, including under cross-embodiment transfer.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -208,27 +217,42 @@
           </p>
         </div>
 
-        <div class="result-grid">
-          <article>
-            <strong>83.9%</strong>
-            <span>Meta-World pseudo-label accuracy in intra-embodiment transfer</span>
-          </article>
-          <article>
-            <strong>83.8%</strong>
-            <span>DMControl pseudo-label accuracy in intra-embodiment transfer</span>
-          </article>
-          <article>
-            <strong>64.7%</strong>
-            <span>Meta-World pseudo-label accuracy retained across embodiments</span>
-          </article>
-          <article>
-            <strong>5-15 pp</strong>
-            <span>typical performance drop under embodiment shift</span>
-          </article>
+        <div class="results-overview">
+          <div class="result-grid">
+            <article>
+              <strong>83.9%</strong>
+              <span>Meta-World pseudo-label accuracy in intra-embodiment transfer</span>
+            </article>
+            <article>
+              <strong>83.8%</strong>
+              <span>DMControl pseudo-label accuracy in intra-embodiment transfer</span>
+            </article>
+            <article>
+              <strong>64.7%</strong>
+              <span>Meta-World pseudo-label accuracy retained across embodiments</span>
+            </article>
+            <article>
+              <strong>5–15 pp</strong>
+              <span>typical performance drop under embodiment shift</span>
+            </article>
+          </div>
+          <figure class="paper-figure">
+            <h3>Pseudo-label accuracy</h3>
+            <a href="./assets/ot_acc.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+              <img src="./assets/ot_acc.png" width="3711" height="1582" loading="lazy" alt="Pseudo-label accuracy comparison across benchmarks">
+            </a>
+            <figcaption>
+              OT in the learned latent preference space produces higher-quality pseudo-labels than raw-space transfer or
+              VLM-generated feedback, especially under cross-embodiment shift.
+            </figcaption>
+          </figure>
         </div>
 
-        <figure class="paper-figure large">
-          <img src="./assets/baselines.png" alt="Learning curves comparing PrefO2O against baselines">
+        <figure class="paper-figure">
+          <h3>Policy learning across tasks</h3>
+          <a href="./assets/baselines.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+            <img src="./assets/baselines.png" width="3427" height="1107" loading="lazy" alt="Learning curves comparing PrefO2O against baselines">
+          </a>
           <figcaption>
             PrefO2O improves policy learning across same-embodiment and cross-embodiment transfer protocols, outperforming
             PEARL, PrefFew, and RL-VLM-F while approaching oracle references on several tasks.
@@ -237,31 +261,26 @@
 
         <div class="figure-pair">
           <figure class="paper-figure">
-            <img src="./assets/ot_acc.png" alt="Pseudo-label accuracy comparison across benchmarks">
-            <figcaption>
-              OT in the learned latent preference space produces higher-quality pseudo-labels than raw-space transfer or
-              VLM-generated feedback, especially under cross-embodiment shift.
-            </figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <img src="./assets/ablation.png" alt="Ablation study for PrefO2O">
+            <h3>Ablation study</h3>
+            <a href="./assets/ablation.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+              <img src="./assets/ablation.png" width="2192" height="2080" loading="lazy" alt="Ablation study for PrefO2O">
+            </a>
             <figcaption>
               Removing the latent preference space causes the most consistent degradation; OOD sampling and weighting
               matter most when the target policy visits sparse regions of the preference manifold.
             </figcaption>
           </figure>
-        </div>
-
-        <details class="supplemental">
-          <summary>One-to-one transfer</summary>
-          <figure class="paper-figure cropped">
-            <img src="./assets/one2one.png" alt="One-to-one transfer results across Meta-World tasks">
+          <figure class="paper-figure" id="one-to-one">
+            <h3>One-to-one transfer</h3>
+            <a href="./assets/one2one.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+              <img src="./assets/one2one.png" width="1980" height="1896" loading="lazy" alt="One-to-one transfer results across Meta-World tasks">
+            </a>
             <figcaption>
               Even with a single source task, PrefO2O often extracts useful transferable preference structure. Multi-source
               transfer remains the strongest reference, showing the value of broader source-task coverage.
             </figcaption>
           </figure>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -276,8 +295,10 @@
           </p>
         </div>
 
-        <figure class="paper-figure large">
-          <img src="./assets/real_demo_01.png" alt="Real-world Cube Stacking and Pick-and-Place deployment on a Kinova Jaco2 robot">
+        <figure class="paper-figure">
+          <a href="./assets/real_demo_01.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+            <img src="./assets/real_demo_01.png" width="5556" height="3458" loading="lazy" alt="Real-world Cube Stacking and Pick-and-Place deployment on a Kinova Jaco2 robot">
+          </a>
           <figcaption>
             Representative physical executions on Cube Stacking and Pick-and-Place. PrefO2O achieves 7/10 and 6/10
             success rates respectively, while PEARL reaches 2/10 and 1/10 under the same protocol.
@@ -309,7 +330,7 @@
 
     <section class="section-block bib-section" id="bibtex">
       <div class="container">
-        <div class="section-heading compact">
+        <div class="section-heading">
           <p class="section-eyebrow">Citation</p>
           <h2>BibTeX</h2>
         </div>
