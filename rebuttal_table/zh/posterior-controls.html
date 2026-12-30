@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 1S · 偏好学习目标与 OT 输入 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/posterior-controls.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/posterior-controls.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail posterior-controls">
+<p class="eyebrow" id="number">表 1S</p>
+<h1 id="heading">偏好学习目标与 OT 输入</h1>
+<h2 id="part-1" style="margin-top:1.6em;font-size:1.24em">A. 去掉单项离线训练目标</h2>
+<p class="caption" id="part-1-caption">在 200k 步时，使用 Gromov–Wasserstein（GW）匹配所用的后验均值评估严格偏好准确率。表中给出去掉一项训练目标后相对完整模型的降幅，单位为百分点。</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-1" tabindex="0">
+<table aria-labelledby="number heading part-1" aria-describedby="part-1-caption"><thead><tr>
+<th scope="col">去掉的训练目标</th>
+<th scope="col">同具身</th>
+<th scope="col">跨具身</th>
+</tr></thead><tbody>
+<tr><th scope="row">偏好判别</th><td>18.99</td><td>13.96</td></tr>
+<tr><th scope="row">矩匹配</th><td>3.03</td><td>4.94</td></tr>
+</tbody></table></div>
+<h2 id="part-2" style="margin-top:1.6em;font-size:1.24em">B. 改变 OT 的输入</h2>
+<p class="caption" id="part-2-caption">我们固定预训练编码器、源任务和目标任务的片段对及批次顺序，关闭基于 VAE 的采样和加权，将传输输入从片段表示之差 Δz 换为后验均值 μ(Δz)。</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-2" tabindex="0">
+<table aria-labelledby="number heading part-2" aria-describedby="part-2-caption part-2-notes"><thead><tr>
+<th scope="col">基准</th>
+<th scope="col">欧氏 OT · Δz（%）</th>
+<th scope="col">欧氏 OT · μ(Δz)（%）</th>
+<th scope="col">GW 增幅（百分点）</th>
+</tr></thead><tbody>
+<tr><th scope="row">Meta-World</th><td>86.74</td><td>91.40</td><td>6.86</td></tr>
+<tr><th scope="row">RoboSuite</th><td>77.49</td><td>86.12</td><td>7.10</td></tr>
+<tr><th scope="row">DeepMind Control Suite</th><td>84.48</td><td>91.26</td><td>7.50</td></tr>
+</tbody></table></div>
+<div class="notes" id="part-2-notes">
+<p>欧氏 OT 的两列报告三分类准确率，每种表示共 40,000 次预测。距离平方除以批内最大值，边缘分布均匀，熵正则系数为 0.05。末列报告另一组 GW 对照中三分类准确率的提高幅度，该对照保持各类样本数一致。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="table-01.html">← 表 1</a><a href="../zh.html">返回目录</a><a rel="next" href="table-02.html">表 2 →</a></nav>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 3 · 权重与伪标签可靠性 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/table-03.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/table-03.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-03">
+<p class="eyebrow" id="number">表 3</p>
+<h1 id="heading">权重与伪标签可靠性</h1>
+<p class="caption" id="caption">三种权重的 AUROC、严格偏好准确率，以及集合 S 内正确方向的权重占比。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">任务</th><th scope="col">OT</th><th scope="col">VAE</th><th scope="col">联合</th><th scope="col">严格准确率</th><th scope="col">正确方向占比，单位 → 联合</th></tr></thead>
+<tbody>
+<tr><th scope="row">Drawer Close</th><td>0.680</td><td>0.630</td><td>0.713</td><td>65.04%</td><td>74.35% <span class="arrow">→</span> 79.88%</td></tr>
+<tr><th scope="row">Window Close</th><td>0.674</td><td>0.623</td><td>0.705</td><td>61.01%</td><td>75.27% <span class="arrow">→</span> 80.47%</td></tr>
+<tr><th scope="row">Stack Cube</th><td>0.663</td><td>0.621</td><td>0.695</td><td>64.57%</td><td>71.30% <span class="arrow">→</span> 77.20%</td></tr>
+<tr><th scope="row">Walker Walk</th><td>0.668</td><td>0.635</td><td>0.709</td><td>59.05%</td><td>68.62% <span class="arrow">→</span> 75.10%</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>集合 S 仅包含参考标签和预测标签均有严格偏好的片段对。参考有明确偏好而预测为平局时，严格偏好准确率计错，集合 S 不计入该对。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="table-02.html">← 表 2</a><a href="../zh.html">返回目录</a><a rel="next" href="weight-controls.html">表 3S →</a></nav>
+</article>
+</main>
+</body>
+</html>

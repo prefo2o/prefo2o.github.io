@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 6S · Label accuracy and policy learning · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/policy-controls.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/policy-controls.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail policy-controls">
+<p class="eyebrow" id="number">Table 6S</p>
+<h1 id="heading">Label accuracy and policy learning</h1>
+<p class="caption" id="part-1-caption">Separate runs on four intra-embodiment targets. All and Strict give label accuracy (%) at 200k. Late averages 185k, 190k and 195k and reports success (%) or Walker Walk return. Dashes denote unreported comparisons.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="part-1-caption part-1-notes"><thead><tr>
+<th scope="col">Task</th>
+<th scope="col">Variant</th>
+<th scope="col">All</th>
+<th scope="col">Strict</th>
+<th scope="col">Late</th>
+<th scope="col">AUC</th>
+</tr></thead><tbody>
+<tr><th scope="row">Window Close</th><td>CLS + VAE</td><td>75.46</td><td>76.32</td><td>51.09</td><td>0.2666</td></tr>
+<tr><th scope="row">Window Close</th><td>OT + VAE</td><td>76.10</td><td>81.27</td><td>70.44</td><td>0.3152</td></tr>
+<tr><th scope="row">Window Close</th><td>Fixed</td><td>—</td><td>—</td><td>49.70</td><td>0.1419</td></tr>
+<tr><th scope="row">Window Close</th><td>PrefO2O</td><td>—</td><td>—</td><td>90.01</td><td>0.5437</td></tr>
+<tr class="split"><th scope="row">Drawer Close</th><td>CLS + VAE</td><td>74.84</td><td>76.17</td><td>49.60</td><td>0.4546</td></tr>
+<tr><th scope="row">Drawer Close</th><td>OT + VAE</td><td>77.94</td><td>78.45</td><td>66.67</td><td>0.4364</td></tr>
+<tr><th scope="row">Drawer Close</th><td>Fixed</td><td>—</td><td>—</td><td>37.61</td><td>0.3239</td></tr>
+<tr><th scope="row">Drawer Close</th><td>PrefO2O</td><td>—</td><td>—</td><td>80.17</td><td>0.6001</td></tr>
+<tr class="split"><th scope="row">Stack Cube</th><td>CLS + VAE</td><td>67.56</td><td>73.60</td><td>42.33</td><td>0.2490</td></tr>
+<tr><th scope="row">Stack Cube</th><td>OT + VAE</td><td>78.28</td><td>80.65</td><td>53.40</td><td>0.2283</td></tr>
+<tr><th scope="row">Stack Cube</th><td>Fixed</td><td>—</td><td>—</td><td>29.89</td><td>0.1534</td></tr>
+<tr><th scope="row">Stack Cube</th><td>PrefO2O</td><td>—</td><td>80.51</td><td>76.55</td><td>0.4850</td></tr>
+<tr class="split"><th scope="row">Walker Walk</th><td>CLS + VAE</td><td>77.92</td><td>80.89</td><td>524.92</td><td>0.2590</td></tr>
+<tr><th scope="row">Walker Walk</th><td>OT + VAE</td><td>81.70</td><td>83.07</td><td>647.50</td><td>0.4005</td></tr>
+<tr><th scope="row">Walker Walk</th><td>Fixed</td><td>—</td><td>—</td><td>457.72</td><td>0.2410</td></tr>
+<tr><th scope="row">Walker Walk</th><td>PrefO2O</td><td>—</td><td>—</td><td>813.45</td><td>0.5438</td></tr>
+</tbody></table></div>
+<div class="notes" id="part-1-notes">
+<p>CLS + VAE and OT + VAE use the same VAE weights and train separately. Each run uses its own training rule to predict labels at evaluation. Full PrefO2O combines OT confidence with VAE reliability.</p>
+<p>Fixed and PrefO2O start from the same pretrained reward. In Fixed, only SAC learns. The accuracy columns measure pseudo-labels. Table 4S reports reward rankings from a separate experiment.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-06.html">← Table 6</a><a href="../index.html">All tables</a><a rel="next" href="table-07.html">Table 7 →</a></nav>
+</article>
+</main>
+</body>
+</html>

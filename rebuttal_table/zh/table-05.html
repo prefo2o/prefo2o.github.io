@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 5 · 固定模型下分类头与 OT 的预测 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/table-05.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/table-05.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-05">
+<p class="eyebrow" id="number">表 5</p>
+<h1 id="heading">固定模型下分类头与 OT 的预测</h1>
+<p class="caption" id="caption">同一批样本上的预测（%）。200k 步时 CLS 和 OT 使用同一个由完整 PrefO2O 训练的模型。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">设置</th><th scope="col">步数</th><th scope="col">预测方式</th><th scope="col">三分类</th><th scope="col">严格偏好</th><th scope="col">A 错误率</th><th scope="col">B 错误率</th><th scope="col">I 错误率</th></tr></thead>
+<tbody>
+<tr><th scope="row">Intra</th><td>0</td><td>CLS</td><td>77.39</td><td>79.18</td><td>21.40</td><td>20.22</td><td>32.34</td></tr>
+<tr><th scope="row">Intra</th><td>0</td><td>OT</td><td>77.16</td><td>78.71</td><td>21.63</td><td>20.94</td><td>31.22</td></tr>
+<tr><th scope="row">Intra</th><td>200k</td><td>CLS</td><td>77.59</td><td>79.51</td><td>20.34</td><td>20.64</td><td>32.83</td></tr>
+<tr><th scope="row">Intra</th><td>200k</td><td>OT</td><td>81.94</td><td>82.63</td><td>15.53</td><td>19.26</td><td>21.83</td></tr>
+<tr class="split"><th scope="row">Cross</th><td>0</td><td>CLS</td><td>63.40</td><td>64.99</td><td>35.75</td><td>34.17</td><td>44.79</td></tr>
+<tr><th scope="row">Cross</th><td>0</td><td>OT</td><td>64.10</td><td>65.89</td><td>34.96</td><td>33.17</td><td>45.09</td></tr>
+<tr><th scope="row">Cross</th><td>200k</td><td>CLS</td><td>65.85</td><td>67.62</td><td>33.03</td><td>31.65</td><td>43.25</td></tr>
+<tr><th scope="row">Cross</th><td>200k</td><td>OT</td><td>70.60</td><td>72.16</td><td>28.49</td><td>27.11</td><td>37.42</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>CLS 使用冻结的预训练分类头。两种方式评估相同的片段对。A、B 表示严格偏好，I 表示平局。各类错误率以对应参考类别的样本数为分母。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="table-04s.html">← 表 4S</a><a href="../zh.html">返回目录</a><a rel="next" href="table-06.html">表 6 →</a></nav>
+</article>
+</main>
+</body>
+</html>

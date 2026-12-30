@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 4 · 奖励排序与策略表现 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/table-04.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/table-04.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-04">
+<p class="eyebrow" id="number">表 4</p>
+<h1 id="heading">奖励排序与策略表现</h1>
+<p class="caption" id="caption">单位权重 → 联合权重。五个种子下 200k 步的奖励排序及 185k、190k、195k 步的平均策略表现。Walker Walk 报告回报。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">任务</th><th scope="col">混合质量对</th><th scope="col">离线对</th><th scope="col">末期策略表现</th></tr></thead>
+<tbody>
+<tr><th scope="row">Drawer Close</th><td>81.64% <span class="arrow">→</span> 86.47%</td><td>83.48% <span class="arrow">→</span> 85.81%</td><td>54.40% <span class="arrow">→</span> 80.17%</td></tr>
+<tr><th scope="row">Window Close</th><td>82.71% <span class="arrow">→</span> 86.24%</td><td>86.78% <span class="arrow">→</span> 92.99%</td><td>65.24% <span class="arrow">→</span> 90.01%</td></tr>
+<tr><th scope="row">Stack Cube</th><td>72.07% <span class="arrow">→</span> 77.02%</td><td>73.16% <span class="arrow">→</span> 78.16%</td><td>43.73% <span class="arrow">→</span> 76.55%</td></tr>
+<tr><th scope="row">Walker Walk</th><td>80.24% <span class="arrow">→</span> 87.57%</td><td>85.86% <span class="arrow">→</span> 92.70%</td><td>560.93 <span class="arrow">→</span> 813.45</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>两组均使用 OT 标签和课程采样。单位权重组将每个保留样本的权重设为 1，联合权重组取 OT 与 VAE 两项置信权重的乘积。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="weight-controls.html">← 表 3S</a><a href="../zh.html">返回目录</a><a rel="next" href="table-04s.html">表 4S →</a></nav>
+</article>
+</main>
+</body>
+</html>

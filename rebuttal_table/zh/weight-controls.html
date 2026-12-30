@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 3S · 标签可靠性与奖励加权 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/weight-controls.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/weight-controls.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail weight-controls">
+<p class="eyebrow" id="number">表 3S</p>
+<h1 id="heading">标签可靠性与奖励加权</h1>
+<h2 id="part-1" style="margin-top:1.6em;font-size:1.24em">A. 不同联合权重区间的伪标签准确率</h2>
+<p class="caption" id="part-1-caption">在 Drawer Close 的混合质量测试池中，按联合权重从低到高分为五个区间。</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-1" tabindex="0">
+<table aria-labelledby="number heading part-1" aria-describedby="part-1-caption"><thead><tr>
+<th scope="col">联合权重区间</th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">5</th>
+</tr></thead><tbody>
+<tr><th scope="row">准确率（%）</th><td>29</td><td>47</td><td>67</td><td>85</td><td>90</td></tr>
+</tbody></table></div>
+<h2 id="part-2" style="margin-top:1.6em;font-size:1.24em">B. 哪些预测用于计算奖励损失？</h2>
+<p class="caption" id="part-2-caption">在 Drawer Close 上，参考标签有严格偏好而预测为平局时，计算严格准确率计为错误。计算奖励排序损失时排除预测平局，后两行对应同一批保留的样本。</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-2" tabindex="0">
+<table aria-labelledby="number heading part-2" aria-describedby="part-2-caption"><thead><tr>
+<th scope="col">统计项</th>
+<th scope="col">正确</th>
+<th scope="col">反向</th>
+<th scope="col">预测平局</th>
+<th scope="col">合计</th>
+<th scope="col">正确占比（%）</th>
+</tr></thead><tbody>
+<tr><th scope="row">严格偏好对数</th><td>545</td><td>188</td><td>105</td><td>838</td><td>65.04</td></tr>
+<tr><th scope="row">保留的对数</th><td>545</td><td>188</td><td>—</td><td>733</td><td>74.35</td></tr>
+<tr><th scope="row">联合权重之和</th><td>272.1012</td><td>68.5292</td><td>—</td><td>340.6304</td><td>79.88</td></tr>
+</tbody></table></div>
+<h2 id="part-3" style="margin-top:1.6em;font-size:1.24em">C. 控制奖励损失的尺度</h2>
+<p class="caption" id="part-3-caption">下表给出独立对照中的奖励排序准确率（%）。我们将每对样本的联合权重除以当前批次内保留样本的平均权重，使归一化后的均值为 1。</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-3" tabindex="0">
+<table aria-labelledby="number heading part-3" aria-describedby="part-3-caption"><thead><tr>
+<th scope="col">加权方式</th>
+<th scope="col">混合质量对</th>
+<th scope="col">离线对</th>
+</tr></thead><tbody>
+<tr><th scope="row">单位权重</th><td>78.25</td><td>81.25</td></tr>
+<tr><th scope="row">联合权重，均值归一为 1</th><td>82.24</td><td>85.27</td></tr>
+<tr><th scope="row">原始联合权重</th><td>83.27</td><td>86.26</td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="table-03.html">← 表 3</a><a href="../zh.html">返回目录</a><a rel="next" href="table-04.html">表 4 →</a></nav>
+</article>
+</main>
+</body>
+</html>

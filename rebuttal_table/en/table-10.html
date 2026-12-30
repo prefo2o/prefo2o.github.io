@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 10 · Physical robot trials · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/table-10.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/table-10.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-10">
+<p class="eyebrow" id="number">Table 10</p>
+<h1 id="heading">Physical robot trials</h1>
+<p class="caption" id="caption">Simulation tasks and hardware results. Successes in ten trials and 95% Wilson intervals (%).</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">Simulation target</th><th scope="col">Source tasks</th><th scope="col">PEARL</th><th scope="col">PrefO2O</th></tr></thead>
+<tbody>
+<tr><th scope="row">RoboSuite · Stack</th><td>Pick-Place, Lift</td><td>2/10 [5.7–51.0]</td><td>7/10 [39.7–89.2]</td></tr>
+<tr><th scope="row">RoboSuite · Pick-Place</th><td>Stack, Lift</td><td>1/10 [1.8–40.4]</td><td>6/10 [31.3–83.2]</td></tr>
+<tr><th scope="row">SoftGym · Fold Cloth</th><td>FoldCrumpledCloth, DropCloth, StraightenRope</td><td>1/10 [1.8–40.4]</td><td>6/10 [31.3–83.2]</td></tr>
+<tr><th scope="row">Meta-World · Pick Place Three</th><td>Pick Out of Hole, Bin Picking, Shelf Place</td><td>0/10 [0.0–27.8]</td><td>6/10 [31.3–83.2]</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>Each policy was trained in simulation with intra-embodiment transfer and deployed on a Kinova Jaco2. The methods used the same initial-pose distributions, with unpaired trials.</p>
+<p>These are the trials in Table II of Appendix E. In a preliminary count restricted to successful grasps, PrefO2O completed 6 of 8 cloth folds and PEARL completed 1 of 5. The table includes all ten attempts per method.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-09.html">← Table 9</a><a href="../index.html">All tables</a><a rel="next" href="changes.html">Changes →</a></nav>
+</article>
+</main>
+</body>
+</html>

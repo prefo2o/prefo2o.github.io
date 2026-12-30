@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 4S · 训练过程中的奖励排序 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/table-04s.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/table-04s.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-04s">
+<p class="eyebrow" id="number">表 4S</p>
+<h1 id="heading">训练过程中的奖励排序</h1>
+<p class="caption" id="caption">独立对照中同一批测试对上的奖励排序准确率（%）。N 为每个种子的严格偏好对数，Δ 为 200k 步相对初始的变化（百分点）。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">任务</th><th scope="col">N</th><th scope="col">冻结 / 0 步</th><th scope="col">51k</th><th scope="col">100k</th><th scope="col">151k</th><th scope="col">196k</th><th scope="col">200k</th><th scope="col">Δ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Window Close</th><td>743</td><td>47.24</td><td>47.51</td><td>45.00</td><td>44.24</td><td>43.92</td><td>43.92</td><td>−3.32</td></tr>
+<tr><th scope="row">Drawer Close</th><td>729</td><td>47.10</td><td>50.11</td><td>53.77</td><td>54.23</td><td>53.59</td><td>53.59</td><td>+6.49</td></tr>
+<tr><th scope="row">Stack Cube</th><td>683</td><td>48.61</td><td>50.51</td><td>51.39</td><td>53.00</td><td>52.61</td><td>52.61</td><td>+4.00</td></tr>
+<tr><th scope="row">Walker Walk</th><td>849</td><td>68.20</td><td>74.32</td><td>79.39</td><td>75.62</td><td>72.32</td><td>72.32</td><td>+4.12</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>这组独立实验使用 OT 和联合权重，未启用 GW 匹配和课程采样。这里的排序结果与表 7 的完整训练不属同一批实验。</p>
+<p>三项操作任务各用三个种子，Walker Walk 用一个。冻结组的准确率始终与初始值相同。最后一次奖励更新在 196k 步。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="table-04.html">← 表 4</a><a href="../zh.html">返回目录</a><a rel="next" href="table-05.html">表 5 →</a></nav>
+</article>
+</main>
+</body>
+</html>

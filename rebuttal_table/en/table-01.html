@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 1 · Preference transfer across tasks · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/table-01.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/table-01.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-01">
+<p class="eyebrow" id="number">Table 1</p>
+<h1 id="heading">Preference transfer across tasks</h1>
+<p class="caption" id="caption">Accuracy on five intra-embodiment Meta-World targets. Only source labels were used to fit the transfer classifier.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">Offline model</th><th scope="col">Task identification</th><th scope="col">Source to target</th><th scope="col">Within target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Full</th><td>53.2%</td><td>60.2%</td><td>68.8%</td></tr>
+<tr><th scope="row">Without moment matching</th><td>59.8%</td><td>58.5%</td><td>62.9%</td></tr>
+<tr><th scope="row">Without preference discrimination</th><td>90.8%</td><td>47.2%</td><td>76.1%</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>The transfer classifier uses 10 nearest neighbors. Within-target accuracy uses cross-validation on each target task.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><span></span><a href="../index.html">All tables</a><a rel="next" href="posterior-controls.html">Table 1S →</a></nav>
+</article>
+</main>
+</body>
+</html>

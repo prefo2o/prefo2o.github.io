@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 3S · Label reliability and reward weighting · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/weight-controls.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/weight-controls.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail weight-controls">
+<p class="eyebrow" id="number">Table 3S</p>
+<h1 id="heading">Label reliability and reward weighting</h1>
+<h2 id="part-1" style="margin-top:1.6em;font-size:1.24em">A. Pseudo-label accuracy by joint weight</h2>
+<p class="caption" id="part-1-caption">The five intervals run from lowest to highest joint weight in the mixed-quality Drawer Close pool.</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-1" tabindex="0">
+<table aria-labelledby="number heading part-1" aria-describedby="part-1-caption"><thead><tr>
+<th scope="col">Joint weight interval</th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">5</th>
+</tr></thead><tbody>
+<tr><th scope="row">Accuracy (%)</th><td>29</td><td>47</td><td>67</td><td>85</td><td>90</td></tr>
+</tbody></table></div>
+<h2 id="part-2" style="margin-top:1.6em;font-size:1.24em">B. Which predictions enter the loss?</h2>
+<p class="caption" id="part-2-caption">On Drawer Close, a predicted tie counts as an error on a strict reference. We exclude predicted ties from the ranking loss. The last two rows use the same retained pairs.</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-2" tabindex="0">
+<table aria-labelledby="number heading part-2" aria-describedby="part-2-caption"><thead><tr>
+<th scope="col">Measure</th>
+<th scope="col">Correct</th>
+<th scope="col">Reversed</th>
+<th scope="col">Predicted ties</th>
+<th scope="col">Total</th>
+<th scope="col">Correct share (%)</th>
+</tr></thead><tbody>
+<tr><th scope="row">Strict references</th><td>545</td><td>188</td><td>105</td><td>838</td><td>65.04</td></tr>
+<tr><th scope="row">Retained pairs</th><td>545</td><td>188</td><td>—</td><td>733</td><td>74.35</td></tr>
+<tr><th scope="row">Joint weight</th><td>272.1012</td><td>68.5292</td><td>—</td><td>340.6304</td><td>79.88</td></tr>
+</tbody></table></div>
+<h2 id="part-3" style="margin-top:1.6em;font-size:1.24em">C. Controlling the scale of the reward loss</h2>
+<p class="caption" id="part-3-caption">Reward ranking accuracy (%) in a separate experiment. To keep the mean weight at one, we divided each joint weight by the mean over retained pairs in its batch.</p>
+<div class="scroll" role="region" aria-labelledby="number heading part-3" tabindex="0">
+<table aria-labelledby="number heading part-3" aria-describedby="part-3-caption"><thead><tr>
+<th scope="col">Weighting</th>
+<th scope="col">Mixed-quality pairs</th>
+<th scope="col">Offline pairs</th>
+</tr></thead><tbody>
+<tr><th scope="row">Unit</th><td>78.25</td><td>81.25</td></tr>
+<tr><th scope="row">Joint, normalized to mean 1</th><td>82.24</td><td>85.27</td></tr>
+<tr><th scope="row">Joint, original</th><td>83.27</td><td>86.26</td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-03.html">← Table 3</a><a href="../index.html">All tables</a><a rel="next" href="table-04.html">Table 4 →</a></nav>
+</article>
+</main>
+</body>
+</html>

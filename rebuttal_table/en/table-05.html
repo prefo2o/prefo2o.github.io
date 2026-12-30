@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 5 · Classifier and OT predictions at fixed checkpoints · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/table-05.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/table-05.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-05">
+<p class="eyebrow" id="number">Table 5</p>
+<h1 id="heading">Classifier and OT predictions at fixed checkpoints</h1>
+<p class="caption" id="caption">Paired predictions (%). At 200k, CLS and OT use the same model trained with full PrefO2O.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">Setting</th><th scope="col">Steps</th><th scope="col">Predictor</th><th scope="col">Three-class</th><th scope="col">Strict</th><th scope="col">A error</th><th scope="col">B error</th><th scope="col">I error</th></tr></thead>
+<tbody>
+<tr><th scope="row">Intra</th><td>0</td><td>CLS</td><td>77.39</td><td>79.18</td><td>21.40</td><td>20.22</td><td>32.34</td></tr>
+<tr><th scope="row">Intra</th><td>0</td><td>OT</td><td>77.16</td><td>78.71</td><td>21.63</td><td>20.94</td><td>31.22</td></tr>
+<tr><th scope="row">Intra</th><td>200k</td><td>CLS</td><td>77.59</td><td>79.51</td><td>20.34</td><td>20.64</td><td>32.83</td></tr>
+<tr><th scope="row">Intra</th><td>200k</td><td>OT</td><td>81.94</td><td>82.63</td><td>15.53</td><td>19.26</td><td>21.83</td></tr>
+<tr class="split"><th scope="row">Cross</th><td>0</td><td>CLS</td><td>63.40</td><td>64.99</td><td>35.75</td><td>34.17</td><td>44.79</td></tr>
+<tr><th scope="row">Cross</th><td>0</td><td>OT</td><td>64.10</td><td>65.89</td><td>34.96</td><td>33.17</td><td>45.09</td></tr>
+<tr><th scope="row">Cross</th><td>200k</td><td>CLS</td><td>65.85</td><td>67.62</td><td>33.03</td><td>31.65</td><td>43.25</td></tr>
+<tr><th scope="row">Cross</th><td>200k</td><td>OT</td><td>70.60</td><td>72.16</td><td>28.49</td><td>27.11</td><td>37.42</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>CLS uses the frozen pretrained head. Both predictors see identical pairs. A and B are strict preferences, and I denotes a tie. Each class error uses its own reference count.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-04s.html">← Table 4S</a><a href="../index.html">All tables</a><a rel="next" href="table-06.html">Table 6 →</a></nav>
+</article>
+</main>
+</body>
+</html>

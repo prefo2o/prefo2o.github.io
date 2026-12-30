@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 4 · Reward ranking and policy performance · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/table-04.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/table-04.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-04">
+<p class="eyebrow" id="number">Table 4</p>
+<h1 id="heading">Reward ranking and policy performance</h1>
+<p class="caption" id="caption">Unit → joint weights. Reward ranking at 200k and policy performance averaged over 185k, 190k and 195k. We report five-seed means, with return for Walker Walk and success for the other tasks.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">Task</th><th scope="col">Mixed pairs</th><th scope="col">Offline pairs</th><th scope="col">Late performance</th></tr></thead>
+<tbody>
+<tr><th scope="row">Drawer Close</th><td>81.64% <span class="arrow">→</span> 86.47%</td><td>83.48% <span class="arrow">→</span> 85.81%</td><td>54.40% <span class="arrow">→</span> 80.17%</td></tr>
+<tr><th scope="row">Window Close</th><td>82.71% <span class="arrow">→</span> 86.24%</td><td>86.78% <span class="arrow">→</span> 92.99%</td><td>65.24% <span class="arrow">→</span> 90.01%</td></tr>
+<tr><th scope="row">Stack Cube</th><td>72.07% <span class="arrow">→</span> 77.02%</td><td>73.16% <span class="arrow">→</span> 78.16%</td><td>43.73% <span class="arrow">→</span> 76.55%</td></tr>
+<tr><th scope="row">Walker Walk</th><td>80.24% <span class="arrow">→</span> 87.57%</td><td>85.86% <span class="arrow">→</span> 92.70%</td><td>560.93 <span class="arrow">→</span> 813.45</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>Both variants use OT labels and curriculum sampling. Unit assigns weight 1 to each retained pair. Joint multiplies the OT and VAE confidence weights.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="weight-controls.html">← Table 3S</a><a href="../index.html">All tables</a><a rel="next" href="table-04s.html">Table 4S →</a></nav>
+</article>
+</main>
+</body>
+</html>

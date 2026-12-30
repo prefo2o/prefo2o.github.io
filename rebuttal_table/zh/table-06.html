@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 6 · 用 CLS 和 OT 标签分别训练策略 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/table-06.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/table-06.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-06">
+<p class="eyebrow" id="number">表 6</p>
+<h1 id="heading">用 CLS 和 OT 标签分别训练策略</h1>
+<p class="caption" id="caption">CLS + VAE → OT + VAE。200k 步的标签准确率、末期策略表现与归一化 AUC。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">任务</th><th scope="col">三分类</th><th scope="col">严格偏好</th><th scope="col">末期表现</th><th scope="col">归一化 AUC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Window Close</th><td>75.46% <span class="arrow">→</span> 76.10%</td><td>76.32% <span class="arrow">→</span> 81.27%</td><td>51.09% <span class="arrow">→</span> 70.44%</td><td>0.2666 <span class="arrow">→</span> 0.3152</td></tr>
+<tr><th scope="row">Drawer Close</th><td>74.84% <span class="arrow">→</span> 77.94%</td><td>76.17% <span class="arrow">→</span> 78.45%</td><td>49.60% <span class="arrow">→</span> 66.67%</td><td>0.4546 <span class="arrow">→</span> 0.4364</td></tr>
+<tr><th scope="row">Stack Cube</th><td>67.56% <span class="arrow">→</span> 78.28%</td><td>73.60% <span class="arrow">→</span> 80.65%</td><td>42.33% <span class="arrow">→</span> 53.40%</td><td>0.2490 <span class="arrow">→</span> 0.2283</td></tr>
+<tr><th scope="row">Walker Walk</th><td>77.92% <span class="arrow">→</span> 81.70%</td><td>80.89% <span class="arrow">→</span> 83.07%</td><td>524.92 <span class="arrow">→</span> 647.50</td><td>0.2590 <span class="arrow">→</span> 0.4005</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>两组分别训练，均只使用 VAE 权重。末期表现取 185k、190k、195k 步的均值。Walker Walk 报告回报，其余任务报告成功率。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="table-05.html">← 表 5</a><a href="../zh.html">返回目录</a><a rel="next" href="policy-controls.html">表 6S →</a></nav>
+</article>
+</main>
+</body>
+</html>

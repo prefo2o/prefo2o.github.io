@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 8 · Ablation settings · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/table-08.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/table-08.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-08">
+<p class="eyebrow" id="number">Table 8</p>
+<h1 id="heading">Ablation settings</h1>
+<p class="caption" id="caption">Ablation configurations. The reward column gives the input and initialization.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">Variant</th><th scope="col">Encoder</th><th scope="col">OT input</th><th scope="col">Reward</th><th scope="col">Losses</th><th scope="col">Sampling</th><th scope="col">Weight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Full</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C M</td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o latent space</th><td>Removed</td><td>Raw pairs</td><td>Raw, pretrained</td><td>P</td><td>Uniform</td><td>1</td></tr>
+<tr><th scope="row">w/o preference VAE</th><td>Retained</td><td>Δz</td><td>z, pretrained</td><td>P</td><td>Uniform</td><td>1</td></tr>
+<tr><th scope="row">Separate training</th><td>First stage</td><td>e</td><td>z, first stage</td><td>P <span class="arrow">→</span> V C M</td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o meta reward</th><td>Retained</td><td>e</td><td>z, random</td><td>V C M</td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o moment matching</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C</td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o pref. discrimination</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V M</td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o OOD sampling</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C M</td><td>Uniform</td><td>Joint</td></tr>
+<tr><th scope="row">w/o OOD weighting</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C M</td><td>Curriculum</td><td>1</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>P denotes source reward ranking, V reconstruction and KL regularization, C preference discrimination and M moment matching. The posterior mean e = μ(Δz) represents a pair.</p>
+<p>Joint training optimizes all four losses for 3,000 updates. Separate training uses 3,000 updates for the encoder and reward model with P, then freezes both and trains the VAE and classifier with V, C and M for another 3,000 updates. Both use 100 labeled pairs per source, a learning rate of 0.0003 and the same online budget.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-07.html">← Table 7</a><a href="../index.html">All tables</a><a rel="next" href="table-09.html">Table 9 →</a></nav>
+</article>
+</main>
+</body>
+</html>

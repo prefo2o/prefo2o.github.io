@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表 1 · 跨任务偏好迁移 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/table-01.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/table-01.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-01">
+<p class="eyebrow" id="number">表 1</p>
+<h1 id="heading">跨任务偏好迁移</h1>
+<p class="caption" id="caption">五项同具身 Meta-World 任务的准确率。迁移测试只用源任务标签训练分类器。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">离线模型</th><th scope="col">任务识别</th><th scope="col">源到目标</th><th scope="col">目标任务内</th></tr></thead>
+<tbody>
+<tr><th scope="row">完整模型</th><td>53.2%</td><td>60.2%</td><td>68.8%</td></tr>
+<tr><th scope="row">去掉矩匹配</th><td>59.8%</td><td>58.5%</td><td>62.9%</td></tr>
+<tr><th scope="row">去掉偏好判别</th><td>90.8%</td><td>47.2%</td><td>76.1%</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>迁移测试采用 10 近邻分类器。目标任务内的准确率通过逐任务交叉验证计算。</p>
+</div>
+<nav class="pager" aria-label="浏览表格"><span></span><a href="../zh.html">返回目录</a><a rel="next" href="posterior-controls.html">表 1S →</a></nav>
+</article>
+</main>
+</body>
+</html>

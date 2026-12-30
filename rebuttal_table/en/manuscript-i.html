@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revised manuscript · Appendix C · Table I · Hyperparameters by training stage · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/manuscript-i.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/manuscript-i.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail manuscript-i">
+<p class="eyebrow" id="number">Revised manuscript · Appendix C · Table I</p>
+<h1 id="heading">Hyperparameters by training stage</h1>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading">
+<thead><tr><th scope="col">Stage</th><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr>
+<th scope="rowgroup" rowspan="8">Offline</th>
+<th scope="row">Segment length <i>H</i> (steps)</th><td>100</td></tr>
+<tr>
+<th scope="row">Segment dimension <i>d</i></th><td>64</td></tr>
+<tr>
+<th scope="row">Preference dimension</th><td>32</td></tr>
+<tr>
+<th scope="row">Moment matching <i>λ</i><sub>mom</sub></th><td>1</td></tr>
+<tr>
+<th scope="row">Discrimination <i>λ</i><sub>cls</sub></th><td>1</td></tr>
+<tr>
+<th scope="row">Pairs per source <i>M</i><sub>k</sub></th><td>100</td></tr>
+<tr>
+<th scope="row">Joint updates</th><td>3,000</td></tr>
+<tr>
+<th scope="row">Learning rate</th><td>3 × 10⁻⁴</td></tr>
+</tbody><tbody class="stage">
+<tr>
+<th scope="rowgroup" rowspan="3">Matching</th>
+<th scope="row">Sinkhorn regularization <i>ϵ</i></th><td>0.05</td></tr>
+<tr>
+<th scope="row">Initial OOD fraction <i>α</i><sub>min</sub></th><td>0.2</td></tr>
+<tr>
+<th scope="row">Threshold quantile</th><td>1 − α(t)</td></tr>
+</tbody><tbody class="stage">
+<tr>
+<th scope="rowgroup" rowspan="6">Online</th>
+<th scope="row">Target steps <i>T</i></th><td>200,000</td></tr>
+<tr>
+<th scope="row">First reward update (step)</th><td>6,000</td></tr>
+<tr>
+<th scope="row">Update interval (steps)</th><td>5,000</td></tr>
+<tr>
+<th scope="row">Reward updates per call</th><td>10</td></tr>
+<tr>
+<th scope="row">Replay buffer capacity</th><td>200,000</td></tr>
+<tr>
+<th scope="row">Preference batch budget <i>B</i></th><td>100</td></tr>
+</tbody><tbody class="stage">
+<tr>
+<th scope="rowgroup" rowspan="7">SAC</th>
+<th scope="row">Discount <i>γ</i></th><td>0.99</td></tr>
+<tr>
+<th scope="row">Soft target update rate</th><td>0.005</td></tr>
+<tr>
+<th scope="row">Actor and critic learning rates</th><td>3 × 10⁻⁴</td></tr>
+<tr>
+<th scope="row">Temperature learning rate</th><td>10⁻⁴</td></tr>
+<tr>
+<th scope="row">Initial temperature</th><td>0.1</td></tr>
+<tr>
+<th scope="row">Batch size</th><td>512</td></tr>
+<tr>
+<th scope="row">Hidden width / depth</th><td>256 / 3</td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="changes.html">← Changes</a><a href="../index.html">All tables</a><a rel="next" href="manuscript-iii.html">Table III →</a></nav>
+</article>
+</main>
+</body>
+</html>

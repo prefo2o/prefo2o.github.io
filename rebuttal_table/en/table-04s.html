@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 4S · Reward ranking during training · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/table-04s.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/table-04s.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail table-04s">
+<p class="eyebrow" id="number">Table 4S</p>
+<h1 id="heading">Reward ranking during training</h1>
+<p class="caption" id="caption">Reward ranking accuracy (%) on fixed test pairs in the separate experiment. N counts strict pairs per seed. Δ is the change from initialization to 200k in percentage points.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="caption notes">
+<thead><tr><th scope="col">Task</th><th scope="col">N</th><th scope="col">Fixed / 0</th><th scope="col">51k</th><th scope="col">100k</th><th scope="col">151k</th><th scope="col">196k</th><th scope="col">200k</th><th scope="col">Δ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Window Close</th><td>743</td><td>47.24</td><td>47.51</td><td>45.00</td><td>44.24</td><td>43.92</td><td>43.92</td><td>−3.32</td></tr>
+<tr><th scope="row">Drawer Close</th><td>729</td><td>47.10</td><td>50.11</td><td>53.77</td><td>54.23</td><td>53.59</td><td>53.59</td><td>+6.49</td></tr>
+<tr><th scope="row">Stack Cube</th><td>683</td><td>48.61</td><td>50.51</td><td>51.39</td><td>53.00</td><td>52.61</td><td>52.61</td><td>+4.00</td></tr>
+<tr><th scope="row">Walker Walk</th><td>849</td><td>68.20</td><td>74.32</td><td>79.39</td><td>75.62</td><td>72.32</td><td>72.32</td><td>+4.12</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes">
+<p>This separate experiment used OT and joint weights without GW matching or curriculum sampling. Its rankings do not correspond to the full runs in Table 7.</p>
+<p>The three manipulation tasks each used three seeds. Walker Walk used one. The frozen reward retained its initial accuracy. The last reward update was at 196k.</p>
+</div>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-04.html">← Table 4</a><a href="../index.html">All tables</a><a rel="next" href="table-05.html">Table 5 →</a></nav>
+</article>
+</main>
+</body>
+</html>
