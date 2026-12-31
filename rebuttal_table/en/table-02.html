@@ -20,7 +20,7 @@
 <article class="container detail table-02">
 <p class="eyebrow" id="number">Table 2</p>
 <h1 id="heading">Opening and closing with the same source tasks</h1>
-<p class="caption" id="caption">We averaged success rates over the last three evaluations within each seed and then across seeds. The last three evaluations took place at 185k, 190k and 195k steps for PrefO2O and at 170k, 180k and 190k steps for the separate SAC runs.</p>
+<p class="caption" id="caption">Success rates are averaged over the last three evaluations. The last three evaluations took place at 185k, 190k and 195k steps for PrefO2O and at 170k, 180k and 190k steps for the separate SAC runs.</p>
 <div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
 <table aria-labelledby="number heading" aria-describedby="caption notes">
 <thead><tr><th scope="col">Target</th><th scope="col">PrefO2O · Last three (%)</th><th scope="col">SAC · Last three (%)</th></tr></thead>
@@ -31,7 +31,7 @@
 <tr><th scope="row">Window Open</th><td>49.8</td><td>98.1 ± 2.6</td></tr>
 </tbody></table></div>
 <div class="notes" id="notes">
-<p>The PrefO2O protocol specifies five seeds and 60 episodes per evaluation. SAC used three matched seeds per task pair and 30 episodes per evaluation. For SAC, ± denotes twice the sample standard deviation across the three seed means.</p>
+<p>SAC results are reported as the mean ± 2 standard deviations across three matched seeds.</p>
 <p>Both drawer tasks use Button Press, Door Open and Window Close as sources. For both window tasks, Drawer Close replaces Window Close.</p>
 </div>
 <nav class="pager" aria-label="Browse tables"><a rel="prev" href="posterior-controls.html">← Table 1S</a><a href="../index.html">All tables</a><a rel="next" href="table-03.html">Table 3 →</a></nav>
