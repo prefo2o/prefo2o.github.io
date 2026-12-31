@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revised manuscript · Appendix F · Table III · LIBERO Preferences Among Jointly Successful Rollouts · PrefO2O</title>
+<title>Revised manuscript · Appendix F · Table III · Two-round VLA adaptation · PrefO2O</title>
 <link rel="alternate" hreflang="zh-CN" href="../zh/manuscript-iii.html">
 <link rel="stylesheet" href="../tables.css">
 </head>
@@ -21,25 +21,32 @@
 <main>
 <article class="container detail manuscript-iii">
 <p class="eyebrow" id="number">Revised manuscript · Appendix F · Table III</p>
-<h1 id="heading">LIBERO Preferences Among Jointly Successful Rollouts</h1>
-<p class="caption" id="part-1-caption">Each comparison includes only trials in which both rollouts succeeded. The first condition receives one point per win and half a point per tie. Its score is 100 × (wins + ties / 2) / N.</p>
+<h1 id="heading">Two-round VLA adaptation</h1>
+<p class="caption" id="caption">Transferred preferences select successful rollouts for two rounds of fine-tuning the VLA action expert. CPA and PrefO2O both reached 94.3% task success. Their pooled all-pairs win rates were 52.0% and 57.5%, respectively.</p>
 <div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
-<table aria-labelledby="number heading" aria-describedby="part-1-caption part-1-notes"><thead><tr>
-<th scope="col">Comparison</th>
-<th scope="col">Wins</th>
-<th scope="col">Ties</th>
-<th scope="col">Losses</th>
-<th scope="col">N</th>
-<th scope="col">Score (%)</th>
-</tr></thead><tbody>
-<tr><th scope="row">Prompt vs. instruction</th><td>74</td><td>44</td><td>1</td><td>119</td><td>80.7</td></tr>
-<tr><th scope="row">PrefO2O vs. CPA</th><td>7</td><td>97</td><td>13</td><td>117</td><td>47.4</td></tr>
+<table aria-labelledby="number heading" aria-describedby="notes">
+<thead><tr><th scope="col">Method</th><th scope="col">SR (%)</th><th scope="col">U1 WR (%)</th><th scope="col">U2 WR (%)</th><th scope="col">U3 WR (%)</th><th scope="col">Pooled WR (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frozen π<sub>0.5</sub></th><td>99.2</td><td>46.5</td><td>46.5</td><td>46.4</td><td>46.5</td></tr>
+<tr><th scope="row">Random</th><td>93.8</td><td>42.5</td><td>43.1</td><td>45.5</td><td>43.8</td></tr>
+<tr><th scope="row">CPA</th><td>94.3</td><td>52.6</td><td>51.6</td><td>51.8</td><td>52.0</td></tr>
+<tr><th scope="row">PrefO2O</th><td>94.3</td><td>58.2</td><td>58.3</td><td>56.0</td><td>57.5</td></tr>
 </tbody></table></div>
-<div class="notes" id="part-1-notes">
-<p>The first row compares a task instruction with an added preference prompt against the instruction alone. The second compares prompts from PrefO2O and cross-task preference alignment (CPA). Queries were disabled in all 480 episodes in the tool condition, so the effect of online feedback remains untested.</p>
-<p>In a separate source-label analysis, at least two of three utility criteria disagreed on 429 of the same 800 successful pairs (53.63%). In a separate candidate selection test, the top two trajectories chosen by PrefO2O and CPA differed on 51 of 60 inputs.</p>
-</div>
-<nav class="pager" aria-label="Browse tables"><a rel="prev" href="manuscript-i.html">← Table I</a><a href="../index.html">All tables</a><span></span></nav>
+<div class="notes" id="notes"><p>Success rate (SR) covers 240 rollouts each for Frozen and Random and 720 each for CPA and PrefO2O. All four methods succeeded on 610 matched instances (204, 206 and 200 for U1, U2 and U3).</p>
+<p>We held out two LIBERO tasks from preference learning and used target utilities only for evaluation. U1, U2 and U3 are simulated users. On matched successes with measurable grasp-to-release intervals, we compared each method with every other method. An absolute utility gap of at most 0.05 is a tie. WR = W / (W + L), excluding ties. Pooled WR sums wins and losses across users before division.</p>
+<p><a href="../../rebuttal_fig/fig12.pdf">Fig. 12 · Preference transfer for VLA adaptation and agentic manipulation</a> · <a href="manuscript-iv.html">Table IV · Agentic manipulation</a></p></div>
+<details style="margin-top:1.25rem"><summary id="counts" style="cursor:pointer;color:var(--teal)">All-pairs WR denominators (wins + losses)</summary>
+<div class="scroll" role="region" aria-labelledby="counts" tabindex="0">
+<table aria-labelledby="counts" aria-describedby="notes">
+<thead><tr><th scope="col">Method</th><th scope="col">U1</th><th scope="col">U2</th><th scope="col">U3</th><th scope="col">Pooled</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frozen π<sub>0.5</sub></th><td>327</td><td>383</td><td>431</td><td>1141</td></tr>
+<tr><th scope="row">Random</th><td>358</td><td>415</td><td>435</td><td>1208</td></tr>
+<tr><th scope="row">CPA</th><td>321</td><td>372</td><td>415</td><td>1108</td></tr>
+<tr><th scope="row">PrefO2O</th><td>364</td><td>432</td><td>457</td><td>1253</td></tr>
+</tbody></table></div>
+</details>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="manuscript-i.html">← Table I</a><a href="../index.html">All tables</a><a rel="next" href="manuscript-iv.html">Table IV →</a></nav>
 </article>
 </main>
 </body>

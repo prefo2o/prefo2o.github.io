@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修订稿 · 附录 F · 表 IV · 智能体操作 · PrefO2O</title>
+<link rel="alternate" hreflang="en" href="../en/manuscript-iv.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../zh.html" aria-label="PrefO2O · 全部表格">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="页面导航"><a href="../zh.html">全部表格</a>
+      <a class="language" href="../en/manuscript-iv.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail manuscript-iv">
+<p class="eyebrow" id="number">修订稿 · 附录 F · 表 IV</p>
+<h1 id="heading">智能体操作</h1>
+<p class="caption" id="caption">视觉智能体借助提示、计划预览或偏好查询选择运动计划。在相同提示和评审预算下，Prompt + Reflection、Prompt + CPA 和 Prompt + PrefO2O 的汇总胜率分别为 43.8%、53.7% 和 69.5%。</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="notes">
+<thead><tr><th scope="col">方法</th><th scope="col">SR (%)</th><th scope="col">U1 WR (%)</th><th scope="col">U2 WR (%)</th><th scope="col">U3 WR (%)</th><th scope="col">汇总 WR (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prompt</th><td>99.2</td><td>41.0</td><td>37.7</td><td>42.3</td><td>40.8</td></tr>
+<tr><th scope="row">Prompt + Reflection</th><td>98.3</td><td>44.2</td><td>40.7</td><td>45.2</td><td>43.8</td></tr>
+<tr><th scope="row">CPA</th><td>100.0</td><td>38.7</td><td>33.3</td><td>40.8</td><td>38.2</td></tr>
+<tr><th scope="row">PrefO2O</th><td>100.0</td><td>49.3</td><td>51.1</td><td>48.8</td><td>49.5</td></tr>
+<tr><th scope="row">Prompt + CPA</th><td>97.5</td><td>54.1</td><td>55.3</td><td>52.4</td><td>53.7</td></tr>
+<tr><th scope="row">Prompt + PrefO2O</th><td>99.2</td><td>68.6</td><td>75.0</td><td>66.9</td><td>69.5</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes"><p>成功率（SR）按每种方法全部 120 次尝试计算。六种方法共同成功的匹配实例共 116 个，U1、U2、U3 分别为 40、39、37 个。</p>
+<p>两项 LIBERO 任务在偏好学习时留出，目标效用仅用于评估。U1、U2、U3 为模拟用户。在所有方法均成功且可测量抓取至释放区间的匹配实例上，将每种方法与其他方法逐一比较。效用差绝对值不超过 0.05 计为平局。胜率 WR = W / (W + L)，剔除平局。汇总时先跨用户累加胜负次数，再计算比值。</p>
+<p><a href="../../rebuttal_fig/fig12.pdf">图 12 · 偏好迁移在 VLA 适配和智能体操作中的应用</a> · <a href="manuscript-iii.html">表 III · 两轮 VLA 适配</a></p></div>
+<details style="margin-top:1.25rem"><summary id="counts" style="cursor:pointer;color:var(--teal)">全方法两两比较的胜率分母（胜场数 + 负场数）</summary>
+<div class="scroll" role="region" aria-labelledby="counts" tabindex="0">
+<table aria-labelledby="counts" aria-describedby="notes">
+<thead><tr><th scope="col">方法</th><th scope="col">U1</th><th scope="col">U2</th><th scope="col">U3</th><th scope="col">汇总</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prompt</th><td>78</td><td>53</td><td>97</td><td>228</td></tr>
+<tr><th scope="row">Prompt + Reflection</th><td>77</td><td>54</td><td>93</td><td>224</td></tr>
+<tr><th scope="row">CPA</th><td>93</td><td>63</td><td>103</td><td>259</td></tr>
+<tr><th scope="row">PrefO2O</th><td>73</td><td>47</td><td>84</td><td>204</td></tr>
+<tr><th scope="row">Prompt + CPA</th><td>74</td><td>47</td><td>84</td><td>205</td></tr>
+<tr><th scope="row">Prompt + PrefO2O</th><td>105</td><td>76</td><td>121</td><td>302</td></tr>
+</tbody></table></div>
+</details>
+<nav class="pager" aria-label="浏览表格"><a rel="prev" href="manuscript-iii.html">← 表 III</a><a href="../zh.html">返回目录</a><span></span></nav>
+</article>
+</main>
+</body>
+</html>

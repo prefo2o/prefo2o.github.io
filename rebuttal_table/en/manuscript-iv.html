@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revised manuscript · Appendix F · Table IV · Agentic manipulation · PrefO2O</title>
+<link rel="alternate" hreflang="zh-CN" href="../zh/manuscript-iv.html">
+<link rel="stylesheet" href="../tables.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="../index.html" aria-label="PrefO2O · All tables">
+      <span class="brand-mark" aria-hidden="true">P2O</span>PrefO2O
+    </a>
+    <nav aria-label="Navigation"><a href="../index.html">All tables</a>
+      <a class="language" href="../zh/manuscript-iv.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="container detail manuscript-iv">
+<p class="eyebrow" id="number">Revised manuscript · Appendix F · Table IV</p>
+<h1 id="heading">Agentic manipulation</h1>
+<p class="caption" id="caption">The visual agent chooses motion plans using prompts, plan previews or preference queries. With the same prompts and review budget, pooled all-pairs win rates were 43.8% for Prompt + Reflection, 53.7% for Prompt + CPA and 69.5% for Prompt + PrefO2O.</p>
+<div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
+<table aria-labelledby="number heading" aria-describedby="notes">
+<thead><tr><th scope="col">Method</th><th scope="col">SR (%)</th><th scope="col">U1 WR (%)</th><th scope="col">U2 WR (%)</th><th scope="col">U3 WR (%)</th><th scope="col">Pooled WR (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prompt</th><td>99.2</td><td>41.0</td><td>37.7</td><td>42.3</td><td>40.8</td></tr>
+<tr><th scope="row">Prompt + Reflection</th><td>98.3</td><td>44.2</td><td>40.7</td><td>45.2</td><td>43.8</td></tr>
+<tr><th scope="row">CPA</th><td>100.0</td><td>38.7</td><td>33.3</td><td>40.8</td><td>38.2</td></tr>
+<tr><th scope="row">PrefO2O</th><td>100.0</td><td>49.3</td><td>51.1</td><td>48.8</td><td>49.5</td></tr>
+<tr><th scope="row">Prompt + CPA</th><td>97.5</td><td>54.1</td><td>55.3</td><td>52.4</td><td>53.7</td></tr>
+<tr><th scope="row">Prompt + PrefO2O</th><td>99.2</td><td>68.6</td><td>75.0</td><td>66.9</td><td>69.5</td></tr>
+</tbody></table></div>
+<div class="notes" id="notes"><p>Success rate (SR) covers 120 episodes per method. All six methods succeeded on 116 matched instances (40, 39 and 37 for U1, U2 and U3).</p>
+<p>We held out two LIBERO tasks from preference learning and used target utilities only for evaluation. U1, U2 and U3 are simulated users. On matched successes with measurable grasp-to-release intervals, we compared each method with every other method. An absolute utility gap of at most 0.05 is a tie. WR = W / (W + L), excluding ties. Pooled WR sums wins and losses across users before division.</p>
+<p><a href="../../rebuttal_fig/fig12.pdf">Fig. 12 · Preference transfer for VLA adaptation and agentic manipulation</a> · <a href="manuscript-iii.html">Table III · Two-round VLA adaptation</a></p></div>
+<details style="margin-top:1.25rem"><summary id="counts" style="cursor:pointer;color:var(--teal)">All-pairs WR denominators (wins + losses)</summary>
+<div class="scroll" role="region" aria-labelledby="counts" tabindex="0">
+<table aria-labelledby="counts" aria-describedby="notes">
+<thead><tr><th scope="col">Method</th><th scope="col">U1</th><th scope="col">U2</th><th scope="col">U3</th><th scope="col">Pooled</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prompt</th><td>78</td><td>53</td><td>97</td><td>228</td></tr>
+<tr><th scope="row">Prompt + Reflection</th><td>77</td><td>54</td><td>93</td><td>224</td></tr>
+<tr><th scope="row">CPA</th><td>93</td><td>63</td><td>103</td><td>259</td></tr>
+<tr><th scope="row">PrefO2O</th><td>73</td><td>47</td><td>84</td><td>204</td></tr>
+<tr><th scope="row">Prompt + CPA</th><td>74</td><td>47</td><td>84</td><td>205</td></tr>
+<tr><th scope="row">Prompt + PrefO2O</th><td>105</td><td>76</td><td>121</td><td>302</td></tr>
+</tbody></table></div>
+</details>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="manuscript-iii.html">← Table III</a><a href="../index.html">All tables</a><span></span></nav>
+</article>
+</main>
+</body>
+</html>
