@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revised manuscript · Appendix C · Table I · Hyperparameters by training stage · PrefO2O</title>
+<title>Revised manuscript · Appendix B · Table II · Hyperparameter Settings · PrefO2O</title>
 <link rel="stylesheet" href="../tables.css">
 </head>
 <body>
@@ -18,14 +18,14 @@
 </header>
 <main>
 <article class="container detail manuscript-i">
-<p class="eyebrow" id="number">Revised manuscript · Appendix C · Table I</p>
-<h1 id="heading">Hyperparameters by training stage</h1>
+<p class="eyebrow" id="number">Revised manuscript · Appendix B · Table II</p>
+<h1 id="heading">Hyperparameter Settings</h1>
 <div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
 <table aria-labelledby="number heading">
 <thead><tr><th scope="col">Stage</th><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
 <tbody>
 <tr>
-<th scope="rowgroup" rowspan="8">Offline</th>
+<th scope="rowgroup" rowspan="9">Offline</th>
 <th scope="row">Segment length <i>H</i> (steps)</th><td>100</td></tr>
 <tr>
 <th scope="row">Segment dimension <i>d</i></th><td>64</td></tr>
@@ -35,6 +35,8 @@
 <th scope="row">Moment matching <i>λ</i><sub>mom</sub></th><td>1</td></tr>
 <tr>
 <th scope="row">Discrimination <i>λ</i><sub>cls</sub></th><td>1</td></tr>
+<tr>
+<th scope="row">Source tasks <i>K</i></th><td>2 or 3 for multi-to-one transfer, 1 for one-to-one transfer (Section IV-A)</td></tr>
 <tr>
 <th scope="row">Pairs per source <i>M</i><sub>k</sub></th><td>100</td></tr>
 <tr>
@@ -80,7 +82,7 @@
 <tr>
 <th scope="row">Hidden width / depth</th><td>256 / 3</td></tr>
 </tbody></table></div>
-<nav class="pager" aria-label="Browse tables"><a rel="prev" href="changes.html">← Changes</a><a href="../index.html">All tables</a><a rel="next" href="manuscript-iii.html">Table III →</a></nav>
+<nav class="pager" aria-label="Browse tables"><a rel="prev" href="manuscript-ot.html">← Table I</a><a href="../index.html">All tables</a><a rel="next" href="table-10.html">Table III →</a></nav>
 </article>
 </main>
 </body>

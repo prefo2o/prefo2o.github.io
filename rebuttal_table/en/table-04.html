@@ -31,7 +31,8 @@
 <tr><th scope="row">Walker Walk</th><td>80.24% <span class="arrow">→</span> 87.57%</td><td>85.86% <span class="arrow">→</span> 92.70%</td><td>560.93 <span class="arrow">→</span> 813.45</td></tr>
 </tbody></table></div>
 <div class="notes" id="notes">
-<p>Both variants use OT labels and curriculum sampling. Unit assigns weight 1 to each retained pair. Joint multiplies the OT and VAE confidence weights.</p>
+<p>Both variants use OT labels and curriculum sampling. Unit assigns weight 1 to every sampled pair, including predicted ties. Joint multiplies the OT and VAE confidence weights.</p>
+<p>See the <a href="../../rebuttal_fig/cls_ot_vae.pdf">learning curves</a> for OT + Unit and PrefO2O. OT + Unit uses the same configuration as w/o OOD Weighting in Fig. 6, with independent runs.</p>
 </div>
 <nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-03.html">← Table 3</a><a href="../index.html">All tables</a><a rel="next" href="table-05.html">Table 5 →</a></nav>
 </article>

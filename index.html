@@ -57,9 +57,9 @@
         </div>
 
         <div class="hero-actions" aria-label="Project links">
-          <a class="action-button primary" target="_blank" rel="noopener" href="https://arxiv.org/">
-            <span class="icon"><i class="fas fa-file-pdf"></i></span>
-            <span>Paper</span>
+          <a class="action-button primary" target="_blank" rel="noopener" href="./rebuttal_table/index.html" aria-label="Supplementary results">
+            <span class="icon"><i class="fas fa-table"></i></span>
+            <span><span class="is-hidden-mobile">Supplementary </span>Results</span>
           </a>
           <a class="action-button" target="_blank" rel="noopener" href="https://github.com/prefo2o/PrefO2O">
             <span class="icon"><i class="fab fa-github"></i></span>
@@ -84,7 +84,7 @@
         <div class="hero-metrics" aria-label="Key facts">
           <div>
             <strong>0</strong>
-            <span>target-task labels</span>
+            <span>target-task human labels</span>
           </div>
           <div>
             <strong>100</strong>
@@ -92,11 +92,11 @@
           </div>
           <div>
             <strong>8</strong>
-            <span>target benchmarks</span>
+            <span>target tasks across 3 benchmarks</span>
           </div>
           <div>
             <strong>7/10</strong>
-            <span>real Cube Stacking</span>
+            <span>real-world Cube Stacking</span>
           </div>
         </div>
       </div>
@@ -155,8 +155,8 @@
             <span class="phase-index">03</span>
             <h3>Reward adaptation and policy optimization</h3>
             <p>
-              Pseudo-preference labels are filtered by OOD-aware curriculum sampling and confidence weighting, keeping
-              target reward learning stable as the policy explores new trajectories.
+              The curriculum selects trajectory pairs for OT. Confidence weights scale each pair’s contribution to the
+              reward loss, including ties. This loss updates the input adapter and reward model.
             </p>
           </article>
         </div>
@@ -211,10 +211,11 @@
       <div class="container">
         <div class="section-heading">
           <p class="section-eyebrow">Results</p>
-          <h2>Zero target labels, competitive policy learning.</h2>
+          <h2>Policy learning without target-task human feedback</h2>
           <p>
-            Across Meta-World, Robosuite, and DeepMind Control Suite, PrefO2O consistently outperforms preference
-            transfer baselines and is competitive with oracle RL and PbRL references trained with privileged supervision.
+            We evaluate eight target tasks across Meta-World, Robosuite, and the DeepMind Control Suite.
+            PrefO2O outperforms RL-VLM-F in all 14 settings and PrefGT in ten at the final evaluation.
+            SAC, trained with environment rewards, achieves higher final performance than PrefO2O in all 14 settings.
           </p>
         </div>
 
@@ -233,8 +234,8 @@
               <span>Meta-World pseudo-label accuracy retained across embodiments</span>
             </article>
             <article>
-              <strong>5–15 pp</strong>
-              <span>typical performance drop under embodiment shift</span>
+              <strong>14/14</strong>
+              <span>transfer settings where PrefO2O outperforms RL-VLM-F at the final evaluation</span>
             </article>
           </div>
           <figure class="paper-figure">
@@ -243,8 +244,8 @@
               <img src="./assets/ot_acc.png" width="3711" height="1582" loading="lazy" alt="Pseudo-label accuracy comparison across benchmarks">
             </a>
             <figcaption>
-              OT in the learned latent preference space produces higher-quality pseudo-labels than raw-space transfer or
-              VLM-generated feedback, especially under cross-embodiment shift.
+              PrefO2O achieves higher pseudo-label accuracy than PEARL and RL-VLM-F. RL-VLM-F uses no source tasks,
+              so its results are identical under both protocols and shown once.
             </figcaption>
           </figure>
         </div>
@@ -255,8 +256,8 @@
             <img src="./assets/baselines.png" width="3427" height="1107" loading="lazy" alt="Learning curves comparing PrefO2O against baselines">
           </a>
           <figcaption>
-            PrefO2O improves policy learning across same-embodiment and cross-embodiment transfer protocols, outperforming
-            PEARL, PrefFew, and RL-VLM-F while approaching oracle references on several tasks.
+            Learning curves for six manipulation tasks under intra- and cross-embodiment transfer.
+            <a href="./rebuttal_fig/appx_baseline.pdf" style="display:inline;cursor:pointer;text-decoration:underline">View the additional curves for Sweep Into and Walker Walk (PDF).</a>
           </figcaption>
         </figure>
 
@@ -267,8 +268,8 @@
               <img src="./assets/ablation.png" width="2192" height="2080" loading="lazy" alt="Ablation study for PrefO2O">
             </a>
             <figcaption>
-              Removing the latent preference space causes the most consistent degradation; OOD sampling and weighting
-              matter most when the target policy visits sparse regions of the preference manifold.
+              Removing the latent preference space lowers final performance on all four tasks.
+              <a href="./rebuttal_table/en/table-08.html" style="display:inline;cursor:pointer;text-decoration:underline">Compare ablation settings</a> or <a href="./rebuttal_table/en/manuscript-ot.html" style="display:inline;cursor:pointer;text-decoration:underline">see the effects of OT and online reward adaptation</a>.
             </figcaption>
           </figure>
           <figure class="paper-figure" id="one-to-one">
@@ -278,7 +279,7 @@
             </a>
             <figcaption>
               Even with a single source task, PrefO2O often extracts useful transferable preference structure. Multi-source
-              transfer remains the strongest reference, showing the value of broader source-task coverage.
+              transfer generally performs best. Each solid curve uses one source task.
             </figcaption>
           </figure>
         </div>
@@ -291,18 +292,19 @@
           <p class="section-eyebrow">Real-world robot validation</p>
           <h2>Simulation-trained policies transfer to a physical Kinova Jaco2 arm.</h2>
           <p>
-            PrefO2O policies are trained in simulation, then deployed on real Cube Stacking and Pick-and-Place tasks
-            without collecting target-task human feedback on the physical robot.
+            We train policies in simulation and deploy them on a Kinova Jaco2 arm for four manipulation tasks
+            without further updates or human preference feedback on the target tasks.
           </p>
         </div>
 
         <figure class="paper-figure">
-          <a href="./assets/real_demo_01.png" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
-            <img src="./assets/real_demo_01.png" width="5556" height="3458" loading="lazy" alt="Real-world Cube Stacking and Pick-and-Place deployment on a Kinova Jaco2 robot">
+          <a href="./rebuttal_fig/real_demo_v2.pdf" target="_blank" rel="noopener" title="View all four tasks (PDF)">
+            <img src="./assets/real_demo_v2.png" width="2551" height="396" loading="lazy" alt="Kinova Jaco2 performing Cube Stacking, Pick-and-Place, Three-Object Placement, and Cloth Folding">
           </a>
           <figcaption>
-            Representative physical executions on Cube Stacking and Pick-and-Place. PrefO2O achieves 7/10 and 6/10
-            success rates respectively, while PEARL reaches 2/10 and 1/10 under the same protocol.
+            Cube Stacking, Pick-and-Place, Three-Object Placement, and Cloth Folding. Across the four tasks, PrefO2O
+            achieved success rates of 60–70% over ten trials per task, compared with 0–20% for PEARL.
+            <a style="display:inline;cursor:pointer;text-decoration:underline" href="./rebuttal_table/en/table-10.html">View results by task</a>
           </figcaption>
         </figure>
 

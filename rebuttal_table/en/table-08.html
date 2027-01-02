@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Table 8 · Ablation settings · PrefO2O</title>
 <link rel="stylesheet" href="../tables.css">
+<style>
+.table-08 .scroll { margin-top:16px }
+.table-08 table { font-size:15px }
+.table-08 tr > :is(td,th) { padding:12px 10px;vertical-align:middle }
+.table-08 tr > :is(td,th):is(:nth-child(2),:nth-child(n+5):nth-child(-n+8)) {text-align:center}
+.table-08 .full > * { background:#f5faf8 }
+.table-08 .control > * { border-top:2px solid #89aaa4 }
+.table-08 tr > :is(td,th):is(:nth-child(5),:nth-child(9)) {border-left:1px solid var(--line)}
+.table-08 .flag {font:700 17px/1.1 "DejaVu Sans","Segoe UI Symbol","Arial Unicode MS",sans-serif;color:var(--teal)}
+.table-08 .off {color:var(--accent)}
+.table-08 .key {display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--soft)}
+.table-08 .key b {color:var(--ink)}
+.table-08 sup {font-size:11px;color:var(--ink)}
+.table-08 .notes a, .table-08 .caption a {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.table-08 .notes {max-width:104ch}
+.table-08 .notes strong {color:var(--ink)}
+@media(max-width:800px){.table-08 table{font-size:14px}.table-08 tr > :is(td,th){padding:10px 8px}.table-08 tr > :first-child{min-width:126px;max-width:140px}.table-08 .key{gap:5px 14px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -20,24 +38,33 @@
 <article class="container detail table-08">
 <p class="eyebrow" id="number">Table 8</p>
 <h1 id="heading">Ablation settings</h1>
-<p class="caption" id="caption">Ablation configurations. The reward column gives the input and initialization.</p>
+<p class="caption" id="caption">Full PrefO2O, eight ablations and two controls in <a href="../../rebuttal_fig/ablation_v2.pdf">Fig. 6</a>. P, V, C and M indicate the offline losses. Superscripts mark the training stage. Sampling and weights refer to online reward learning.</p>
+<div class="key" id="key">
+<span><b>P</b> Reward ranking</span><span><b>V</b> Reconstruction + KL</span><span><b>C</b> Preference discrimination</span><span><b>M</b> Moment matching</span>
+</div>
 <div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
-<table aria-labelledby="number heading" aria-describedby="caption notes">
-<thead><tr><th scope="col">Variant</th><th scope="col">Encoder</th><th scope="col">OT input</th><th scope="col">Reward</th><th scope="col">Losses</th><th scope="col">Sampling</th><th scope="col">Weight</th></tr></thead>
+<table aria-labelledby="number heading" aria-describedby="caption key notes">
+<thead><tr><th scope="col">Variant</th><th scope="col">Encoder</th><th scope="col">OT input</th><th scope="col">Reward input &amp; init.</th><th scope="col">P</th><th scope="col">V</th><th scope="col">C</th><th scope="col">M</th><th scope="col">Sampling</th><th scope="col">Weight</th></tr></thead>
 <tbody>
-<tr><th scope="row">Full</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C M</td><td>Curriculum</td><td>Joint</td></tr>
-<tr><th scope="row">w/o latent space</th><td>Removed</td><td>Raw pairs</td><td>Raw, pretrained</td><td>P</td><td>Uniform</td><td>1</td></tr>
-<tr><th scope="row">w/o preference VAE</th><td>Retained</td><td>Δz</td><td>z, pretrained</td><td>P</td><td>Uniform</td><td>1</td></tr>
-<tr><th scope="row">Separate training</th><td>First stage</td><td>e</td><td>z, first stage</td><td>P <span class="arrow">→</span> V C M</td><td>Curriculum</td><td>Joint</td></tr>
-<tr><th scope="row">w/o meta reward</th><td>Retained</td><td>e</td><td>z, random</td><td>V C M</td><td>Curriculum</td><td>Joint</td></tr>
-<tr><th scope="row">w/o moment matching</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C</td><td>Curriculum</td><td>Joint</td></tr>
-<tr><th scope="row">w/o pref. discrimination</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V M</td><td>Curriculum</td><td>Joint</td></tr>
-<tr><th scope="row">w/o OOD sampling</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C M</td><td>Uniform</td><td>Joint</td></tr>
-<tr><th scope="row">w/o OOD weighting</th><td>Retained</td><td>e</td><td>z, pretrained</td><td>P V C M</td><td>Curriculum</td><td>1</td></tr>
+<tr class="full"><th scope="row">Full PrefO2O</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o Latent Space</th><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td>Raw pairs</td><td>Raw, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td>Uniform</td><td>1</td></tr>
+<tr><th scope="row">w/o Preference VAE</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Δz</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td>Uniform</td><td>1</td></tr>
+<tr><th scope="row">w/o Meta Reward</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, random</td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o Joint Training</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span><sup>1</sup></td><td><span role="img" aria-label="Included" class="flag">✓</span><sup>2</sup></td><td><span role="img" aria-label="Included" class="flag">✓</span><sup>2</sup></td><td><span role="img" aria-label="Included" class="flag">✓</span><sup>2</sup></td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o Moment Matching</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o Preference Discrimination</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Omitted" class="flag off">✗</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Curriculum</td><td>Joint</td></tr>
+<tr><th scope="row">w/o OOD Sampling</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Uniform</td><td>Joint</td></tr>
+<tr><th scope="row">w/o OOD Weighting</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>e</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Curriculum</td><td>1</td></tr>
+</tbody>
+<tbody aria-label="Additional controls">
+<tr class="control"><th scope="row">Direct Preference Head</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>—</td><td>z, pretrained</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>Curriculum</td><td>VAE only</td></tr>
+<tr><th scope="row">Fixed Transferred Reward</th><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>—</td><td>z, pretrained (fixed)</td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td><span role="img" aria-label="Included" class="flag">✓</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
 <div class="notes" id="notes">
-<p>P denotes source reward ranking, V reconstruction and KL regularization, C preference discrimination and M moment matching. The posterior mean e = μ(Δz) represents a pair.</p>
-<p>Joint training optimizes all four losses for 3,000 updates. Separate training uses 3,000 updates for the encoder and reward model with P, then freezes both and trains the VAE and classifier with V, C and M for another 3,000 updates. Both use 100 labeled pairs per source, a learning rate of 0.0003 and the same online budget.</p>
+<p><span class="flag">✓</span> Included &nbsp; <span class="flag off">✗</span> Omitted &nbsp; — Not used. The reward column gives the segment input and model initialization. <i>z</i> is a segment embedding, <i>e</i> = μ(Δ<i>z</i>) is the posterior mean, and Joint multiplies the OT and VAE confidence weights.</p>
+<p><strong>w/o Joint Training.</strong> In stage 1, we train the encoder and reward model with P for 3,000 updates. In stage 2, we freeze both and train the VAE and preference head with V, C and M for 3,000 updates. Full PrefO2O trains all four objectives jointly for 3,000 updates. Both use 100 labeled pairs per source, a learning rate of 0.0003 and the same online budget.</p>
+<p><strong>Direct Preference Head.</strong> The frozen head predicts the most likely class in place of the OT vote. <a href="table-06.html">Table 6</a> compares the two predictors with VAE confidence weights alone.</p>
+<p><strong>Fixed Transferred Reward.</strong> The pretrained encoder, input adapter, reward model and normalization statistics remain fixed. Only SAC learns. <a href="table-07.html">Table 7</a> compares fixed and adapted rewards.</p>
 </div>
 <nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-07.html">← Table 7</a><a href="../index.html">All tables</a><a rel="next" href="table-10.html">Table 10 →</a></nav>
 </article>
