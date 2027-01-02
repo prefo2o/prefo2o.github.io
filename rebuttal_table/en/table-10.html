@@ -20,7 +20,7 @@
 <article class="container detail table-10">
 <p class="eyebrow" id="number">Table 10</p>
 <h1 id="heading">Physical robot trials</h1>
-<p class="caption" id="caption">Simulation tasks and hardware results. Successes in ten trials and 95% Wilson intervals (%).</p>
+<p class="caption" id="caption">Each entry reports successes in ten trials per method and task, with a 95% Wilson confidence interval for the success rate (%).</p>
 <div class="scroll" role="region" aria-labelledby="number heading" tabindex="0">
 <table aria-labelledby="number heading" aria-describedby="caption notes">
 <thead><tr><th scope="col">Simulation target</th><th scope="col">Source tasks</th><th scope="col">PEARL</th><th scope="col">PrefO2O</th></tr></thead>
@@ -31,8 +31,14 @@
 <tr><th scope="row">Meta-World · Pick Place Three</th><td>Pick Out of Hole, Bin Picking, Shelf Place</td><td>0/10 [0.0–27.8]</td><td>6/10 [31.3–83.2]</td></tr>
 </tbody></table></div>
 <div class="notes" id="notes">
-<p>Each policy was trained in simulation with intra-embodiment transfer and deployed on a Kinova Jaco2. The methods used the same initial-pose distributions, with unpaired trials.</p>
+<p>We trained each policy in simulation using intra-embodiment transfer and deployed the fixed SAC actor on a Kinova Jaco2. Within each task, both methods used the same objects, initial pose distribution, time limit and success criteria. Individual trials were unpaired. We allowed no operator guidance or retries and counted timeouts as failures.</p>
 <p>Table III in Appendix D reports these results. <a href="../../rebuttal_fig/real_demo_v2.pdf">Fig. 10</a> shows all four tasks.</p>
+</div>
+<h2 id="robosuite" style="margin-top:1.6em;font-size:1.24em">Cube stacking and pick-and-place</h2>
+<div class="notes" id="robosuite-protocol">
+<p><strong>Scene and task.</strong> In stacking, the robot had to place the green cube on the yellow cube. In pick-and-place, the carton started beside a set of metal trays. The robot had to grasp the carton and place it in the designated tray. A marker inside each tray provided a reference for pose estimation.</p>
+<p><strong>Observations and actions.</strong> Two calibrated cameras provided pose estimates. The policy received the end-effector pose, gripper opening, object pose, goal position, gripper-to-object displacement and object-to-goal displacement. It commanded an end-effector displacement (Δx, Δy, Δz) and gripper opening or closing. The robot controller limited motion to the workspace above the table.</p>
+<p><strong>Simulation.</strong> In RoboSuite, we varied object mass, friction, joint damping and contact parameters with DynamicsModder. The Observable interface introduced sensor noise, sampling-rate variation and observation delay.</p>
 </div>
 <p class="eyebrow" style="margin-top:1.75rem">Manuscript · Table III</p>
 <nav class="pager" aria-label="Manuscript tables"><a rel="prev" href="manuscript-i.html">← Table II</a><a href="../index.html">All tables</a><a rel="next" href="manuscript-iii.html">Table IV →</a></nav>

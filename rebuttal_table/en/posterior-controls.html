@@ -32,21 +32,33 @@
 <tr><th scope="row">Moment matching</th><td>3.03</td><td>4.94</td></tr>
 </tbody></table></div>
 <h2 id="part-2" style="margin-top:1.6em;font-size:1.24em">B. Changing the input to OT</h2>
-<p class="caption" id="part-2-caption">We replaced the segment difference Δz with the posterior mean μ(Δz), keeping the pretrained encoder, source and target pairs and batch order fixed. We disabled VAE-based sampling and weighting.</p>
-<div class="scroll" role="region" aria-labelledby="number heading part-2" tabindex="0">
-<table aria-labelledby="number heading part-2" aria-describedby="part-2-caption part-2-notes"><thead><tr>
+<p class="caption" id="part-2-caption">We compared the embedding difference Δz with the posterior mean μ(Δz) using a fixed pretrained trajectory encoder. We disabled VAE-based sampling and weighting. Each table reports three-class accuracy and the gain from using μ(Δz) in percentage points (pp).</p>
+<h3 id="gw" style="margin:1.3em 0 .45em;font-size:1.06em">Gromov–Wasserstein matching</h3>
+<div class="notes" id="part-2-notes"><p>The two GW runs used the same source pairs and the same target pairs.</p></div>
+<div class="scroll" role="region" aria-labelledby="number part-2 gw" tabindex="0">
+<table aria-labelledby="number part-2 gw" aria-describedby="part-2-caption part-2-notes"><thead><tr>
 <th scope="col">Benchmark</th>
-<th scope="col">Euclidean OT · Δz (%)</th>
-<th scope="col">Euclidean OT · μ(Δz) (%)</th>
-<th scope="col">GW gain (percentage points)</th>
+<th scope="col">Δz (%)</th>
+<th scope="col">μ(Δz) (%)</th>
+<th scope="col">Gain (pp)</th>
 </tr></thead><tbody>
-<tr><th scope="row">Meta-World</th><td>86.74</td><td>91.40</td><td>6.86</td></tr>
-<tr><th scope="row">RoboSuite</th><td>77.49</td><td>86.12</td><td>7.10</td></tr>
-<tr><th scope="row">DeepMind Control Suite</th><td>84.48</td><td>91.26</td><td>7.50</td></tr>
+<tr><th scope="row">Meta-World</th><td>71.78</td><td>78.64</td><td><strong>+6.86</strong></td></tr>
+<tr><th scope="row">RoboSuite</th><td>68.80</td><td>75.90</td><td><strong>+7.10</strong></td></tr>
+<tr><th scope="row">DeepMind Control Suite</th><td>70.10</td><td>77.60</td><td><strong>+7.50</strong></td></tr>
 </tbody></table></div>
-<div class="notes" id="part-2-notes">
-<p>The Euclidean OT columns give three-class accuracy across 40,000 predictions per representation. We divided squared distances by their batch maximum, with uniform marginals and entropy regularization of 0.05. The last column gives the change in three-class accuracy from a separate GW comparison with matched class counts.</p>
-</div>
+<h3 id="euclidean" style="margin:1.3em 0 .45em;font-size:1.06em">Euclidean OT control</h3>
+<div class="notes" id="euclidean-notes"><p>For Euclidean OT, we held the pairs and batch order fixed across inputs. Each representation yielded 40,000 predictions. We divided squared distances by the batch maximum and used uniform marginals with entropy regularization ε = 0.05.</p></div>
+<div class="scroll" role="region" aria-labelledby="number part-2 euclidean" tabindex="0">
+<table aria-labelledby="number part-2 euclidean" aria-describedby="part-2-caption euclidean-notes"><thead><tr>
+<th scope="col">Benchmark</th>
+<th scope="col">Δz (%)</th>
+<th scope="col">μ(Δz) (%)</th>
+<th scope="col">Gain (pp)</th>
+</tr></thead><tbody>
+<tr><th scope="row">Meta-World</th><td>86.74</td><td>91.40</td><td><strong>+4.66</strong></td></tr>
+<tr><th scope="row">RoboSuite</th><td>77.49</td><td>86.12</td><td><strong>+8.63</strong></td></tr>
+<tr><th scope="row">DeepMind Control Suite</th><td>84.48</td><td>91.26</td><td><strong>+6.78</strong></td></tr>
+</tbody></table></div>
 <nav class="pager" aria-label="Browse tables"><a rel="prev" href="table-01.html">← Table 1</a><a href="../index.html">All tables</a><a rel="next" href="table-02.html">Table 2 →</a></nav>
 </article>
 </main>
